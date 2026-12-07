@@ -1,21 +1,42 @@
 import { Badge, Button, Card } from 'react-bootstrap';
 import { FaTicketAlt } from 'react-icons/fa';
 
-const formatPrice = (price) => `${price.toLocaleString('vi-VN')} ₫`;
-
-function MovieCard({ movie, onBuy }) {
-  const soldOut = movie.availableTickets === 0;
+function MovieCard({ movie, onBuyTicket }) {
+  const isOutOfStock = movie.availableTickets === 0;
 
   return (
-    <Card className="movie-card h-100">
-      <Card.Body className="d-flex flex-column align-items-center">
-        <Card.Title as="h3" className="movie-title">{movie.name}</Card.Title>
-        <Card.Text className="movie-genre mb-2">{movie.genre}</Card.Text>
-        <div className="mb-2"><Badge bg={soldOut ? 'dark' : 'light'} text={soldOut ? 'light' : 'dark'}>{soldOut ? 'OUT OF STOCK' : 'AVAILABLE'}</Badge></div>
-        <div className="small text-muted">Available: {movie.availableTickets} · Sold: {movie.soldTickets}</div>
-        <strong className="ticket-price my-2">{formatPrice(movie.price)}</strong>
-        <Button className="mt-auto" variant="dark" disabled={soldOut} onClick={() => onBuy(movie.id)}>
-          <FaTicketAlt className="me-1" /> Buy Ticket
+    <Card className="h-100 shadow-sm">
+      <Card.Img
+        variant="top"
+        src={movie.image}
+        alt={movie.name}
+        className="movie-poster"
+      />
+      <Card.Body className="d-flex flex-column">
+        <Card.Title>{movie.name}</Card.Title>
+        <Card.Text className="text-muted mb-2">{movie.genre}</Card.Text>
+        <div className="mb-2">
+          <Badge bg={isOutOfStock ? 'danger' : 'success'}>
+            {isOutOfStock ? 'OUT OF STOCK' : 'AVAILABLE'}
+          </Badge>
+        </div>
+        <Card.Text className="mb-1">
+          <strong>Price:</strong> {movie.price.toLocaleString('vi-VN')} VND
+        </Card.Text>
+        <Card.Text className="mb-1">
+          <strong>Available:</strong> {movie.availableTickets}
+        </Card.Text>
+        <Card.Text className="mb-3">
+          <strong>Sold:</strong> {movie.soldTickets}
+        </Card.Text>
+        <Button
+          variant="primary"
+          className="mt-auto"
+          disabled={isOutOfStock}
+          onClick={() => onBuyTicket(movie.id)}
+        >
+          <FaTicketAlt className="me-1" />
+          Buy Ticket
         </Button>
       </Card.Body>
     </Card>

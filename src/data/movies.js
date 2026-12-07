@@ -1,3 +1,4 @@
+import movieImage from './movies.png';
 
 const movies = [
   {
@@ -11,7 +12,7 @@ const movies = [
     soldTickets: 30,
     availableTickets: 70,
     status: "Now Showing",
-    image: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"
+    image: movieImage
   },
   {
     id: 2,
@@ -24,7 +25,7 @@ const movies = [
     soldTickets: 50,
     availableTickets: 0,
     status: "Now Showing",
-    image: "https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg"
+    image: movieImage
   },
   {
     id: 3,
@@ -37,7 +38,7 @@ const movies = [
     soldTickets: 20,
     availableTickets: 60,
     status: "Now Showing",
-    image: "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg"
+    image: movieImage
   },
   {
     id: 4,
@@ -50,7 +51,7 @@ const movies = [
     soldTickets: 10,
     availableTickets: 30,
     status: "Now Showing",
-    image: "https://image.tmdb.org/t/p/w500/kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg"
+    image: movieImage
   },
   {
     id: 5,
@@ -63,7 +64,7 @@ const movies = [
     soldTickets: 60,
     availableTickets: 0,
     status: "Now Showing",
-    image: "https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg"
+    image: movieImage
   },
   {
     id: 6,
@@ -76,7 +77,7 @@ const movies = [
     soldTickets: 45,
     availableTickets: 55,
     status: "Now Showing",
-    image: "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg"
+    image: movieImage
   }
 ];
 

@@ -1,15 +1,15 @@
 import { Col, Container, Row } from 'react-bootstrap';
 import MovieCard from './MovieCard';
 
-function MovieList({ movies, onBuy }) {
+function MovieList({ movies, onBuyTicket }) {
   return (
-    <section id="now-showing" className="section-block">
-      <Container>
-        <h2 className="section-title">Now Showing</h2>
+    <section id="movies" className="py-5">
+      <Container id="now-showing">
+        <h2 className="mb-4 text-center fw-bold">NOW SHOWING</h2>
         <Row className="g-4">
           {movies.map((movie) => (
-            <Col key={movie.id} sm={6} lg={4}>
-              <MovieCard movie={movie} onBuy={onBuy} />
+            <Col key={movie.id} xs={12} sm={6} md={4}>
+              <MovieCard movie={movie} onBuyTicket={onBuyTicket} />
             </Col>
           ))}
         </Row>

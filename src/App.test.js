@@ -1,22 +1,27 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
-test('shows six movies, sold-out labels and zero purchased tickets initially', () => {
+test('shows six movies, out of stock badge, and initial zero tickets', () => {
   render(<App />);
   expect(screen.getAllByRole('button', { name: /buy ticket/i })).toHaveLength(6);
   expect(screen.getByRole('heading', { name: /my tickets \(0\)/i })).toBeInTheDocument();
-  const soldOut = screen.getByRole('heading', { name: 'Inside Out 2' }).closest('.movie-card');
-  expect(within(soldOut).getByText('OUT OF STOCK')).toBeInTheDocument();
-  expect(within(soldOut).getByRole('button', { name: /buy ticket/i })).toBeDisabled();
+  const soldOutCard = screen.getByText('Inside Out 2').closest('.card');
+  expect(within(soldOutCard).getByText('OUT OF STOCK')).toBeInTheDocument();
+  expect(within(soldOutCard).getByText('OUT OF STOCK')).toHaveClass('bg-danger');
+  expect(within(soldOutCard).getByRole('button', { name: /buy ticket/i })).toBeDisabled();
 });
 
-test('buying a ticket updates only that movie and the purchased list', () => {
+test('buying tickets updates movie stock, navbar count, and my tickets table', () => {
   render(<App />);
-  const movie = screen.getByRole('heading', { name: 'Avengers: Endgame' }).closest('.movie-card');
-  fireEvent.click(within(movie).getByRole('button', { name: /buy ticket/i }));
-  fireEvent.click(within(movie).getByRole('button', { name: /buy ticket/i }));
-  expect(within(movie).getByText(/available: 68 · sold: 32/i)).toBeInTheDocument();
+  const avengersCard = screen.getByText('Avengers: Endgame').closest('.card');
+  const buyButton = within(avengersCard).getByRole('button', { name: /buy ticket/i });
+
+  fireEvent.click(buyButton);
+  fireEvent.click(buyButton);
+
+  expect(within(avengersCard).getByText(/available:/i).parentElement).toHaveTextContent('Available: 68');
+  expect(within(avengersCard).getByText(/sold:/i).parentElement).toHaveTextContent('Sold: 32');
   expect(screen.getByRole('heading', { name: /my tickets \(2\)/i })).toBeInTheDocument();
   const row = screen.getByRole('cell', { name: 'Avengers: Endgame' }).closest('tr');
-  expect(within(row).getByText('180.000 ₫')).toBeInTheDocument();
+  expect(within(row).getByText('180.000 VND')).toBeInTheDocument();
 });

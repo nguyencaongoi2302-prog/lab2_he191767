@@ -1,24 +1,31 @@
-import { Container } from 'react-bootstrap';
+import { Col, Container, Row } from 'react-bootstrap';
 
 function Footer() {
   return (
-    <footer id="coming-soon" className="site-footer">
+    <footer id="coming-soon" className="bg-dark text-light py-4 mt-4">
       <Container>
-        <div className="footer-grid">
-          <div>
-            <h2 className="footer-title">CINEMA TICKET</h2>
-            <p>More movies coming soon.</p>
-          </div>
-          <div>
-            <h3 className="footer-heading">Student information</h3>
-            <p>Student Name: [Your Name]<br />Student ID: [Your ID]<br />Class Name: [Your Class]</p>
-          </div>
-          <div>
-            <h3 className="footer-heading">Contact</h3>
-            <p>Email: [Your Email]<br />Contact: [Your Contact]</p>
-          </div>
-        </div>
-        <div className="footer-bottom">© 2026 CINEMA TICKET. All rights reserved.</div>
+        <Row>
+          <Col md={4} className="mb-3">
+            <h5>CINEMA TICKET</h5>
+            <p className="mb-1">Online Movie Ticket Booking Website</p>
+            <p className="mb-0">Coming Soon: Exciting new blockbusters.</p>
+          </Col>
+          <Col md={4} className="mb-3">
+            <h5>Student Information</h5>
+            <p className="mb-1">Student Name: Nguyen Cao Ngoi</p>
+            <p className="mb-1">Student ID: HE191767</p>
+            <p className="mb-0">Class Name: FER202</p>
+          </Col>
+          <Col md={4} className="mb-3">
+            <h5>Contact Information</h5>
+            <p className="mb-1">Email: nguyencaongoi2302@gmail.com</p>
+            <p className="mb-0">Phone: 0338605226</p>
+          </Col>
+        </Row>
+        <hr className="border-secondary" />
+        <p className="text-center mb-0">
+          © 2026 CINEMA TICKET. All rights reserved.
+        </p>
       </Container>
     </footer>
   );
